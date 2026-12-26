@@ -35,7 +35,6 @@
       <h3 id="formTitle">مادة جديدة · New course</h3>
       <input id="nameAr" placeholder="اسم المادة بالعربي" required>
       <input id="nameEn" placeholder="Course name in English" required dir="ltr">
-      <input id="image" type="url" placeholder="رابط صورة الغلاف (اختياري) · Cover image URL, https" dir="ltr">
       <div class="row">
         <input id="sym" placeholder="رمز · Symbol" maxlength="4">
         <label>اللون · Color <input id="color" type="color" value="#2f6fb0"></label>
@@ -48,9 +47,9 @@
       <h3 id="filesTitle"></h3>
       <div id="fileList"></div>
       <form class="row" id="fileForm" style="margin-top:12px">
-        <select id="type"><option value="slides">سلايدات · Slides</option><option value="mid">ميد · Midterm</option><option value="final">فاينل · Final</option><option value="quiz">كويز · Quiz</option><option value="summary">ملخصات · Summaries</option></select>
+        <select id="type"><option value="exams">امتحانات · Exams</option><option value="summary">ملخصات · Summaries</option><option value="slides">سلايدات · Slides</option></select>
         <input id="fileTitle" placeholder="عنوان الملف · Title" required>
-        <input id="url" placeholder="https://drive.google.com/... أو books/file.pdf" required dir="ltr">
+        <input id="url" type="url" placeholder="https://drive.google.com/..." required dir="ltr">
         <button class="btn main">ضيف · Add</button>
       </form>
     </section>

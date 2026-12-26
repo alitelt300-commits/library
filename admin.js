@@ -1,4 +1,5 @@
-(async () => {
+import { defaultSubjects } from "./data.js";
+import { firebaseConfig, isConfigured } from "./firebase-config.js";
 
 const $ = id => document.getElementById(id);
 const say = text => { $("msg").textContent = text; };
@@ -45,7 +46,7 @@ async function start() {
   function edit(id) {
     const s = subjects.find(x => x.id === id);
     editing = id;
-    for (const k of ["nameAr", "nameEn", "image", "sym", "color", "order"]) $(k).value = s[k] ?? "";
+    for (const k of ["nameAr", "nameEn", "sym", "color", "order"]) $(k).value = s[k];
     $("formTitle").textContent = "تعديل · " + s.nameAr;
     showFiles();
     $("subjectForm").scrollIntoView({ behavior: "smooth" });
@@ -76,7 +77,6 @@ async function start() {
   $("subjectForm").onsubmit = async e => {
     e.preventDefault();
     const data = {
-      image: $("image").value.trim(),
       nameAr: $("nameAr").value.trim(), nameEn: $("nameEn").value.trim(),
       sym: $("sym").value.trim() || "✦", color: $("color").value,
       order: $("order").value === "" ? subjects.length : Number($("order").value)
@@ -91,7 +91,7 @@ async function start() {
   $("fileForm").onsubmit = async e => {
     e.preventDefault();
     const file = { type: $("type").value, title: $("fileTitle").value.trim(), url: $("url").value.trim() };
-    if (!isSafeUrl(file.url)) return say("الرابط لازم يبدأ بـ https:// أو يكون books/name.pdf");
+    if (!/^https:\/\//i.test(file.url)) return say("الرابط لازم يبدأ بـ https://");
     if (await run(() => F.updateDoc(F.doc(db, "subjects", editing), { files: F.arrayUnion(file) }), "الملف اتضاف."))
       $("fileForm").reset();
   };
@@ -121,4 +121,3 @@ async function start() {
     } catch (e) { say("مانفعش: " + (e.code || e.message)); }
   });
 }
-})();
