@@ -48,7 +48,7 @@
       <h3 id="filesTitle"></h3>
       <div id="fileList"></div>
       <form class="row" id="fileForm" style="margin-top:12px">
-        <select id="type"><option value="slides">سلايدات · Slides</option><option value="mid">ميد · Midterm</option><option value="final">فاينل · Final</option><option value="quiz">كويز · Quiz</option><option value="summary">ملخصات · Summaries</option></select>
+        <select id="type"><option value="slides">سلايدات · Slides</option><option value="mid">ميد · Midterm</option><option value="final">فاينل · Final</option><option value="playlist">بلاي ليست · Playlist</option><option value="quiz">كويز · Quiz</option><option value="summary">ملخصات · Summaries</option></select>
         <input id="fileTitle" placeholder="عنوان الملف · Title" required>
         <input id="url" placeholder="https://drive.google.com/... أو books/file.pdf" required dir="ltr">
         <button class="btn main">ضيف · Add</button>
@@ -56,9 +56,6 @@
     </section>
   </div>
 </main>
-<script src="data.js"></script>
-<script src="firebase-config.js"></script>
-<script src="viewer.js"></script>
-<script src="admin.js"></script>
+<script type="module" src="admin.js"></script>
 </body>
 </html>
