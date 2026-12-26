@@ -27,6 +27,40 @@
   </div>
   <div class="split"><nav id="vSide"></nav><div id="vBody" dir="ltr"></div></div>
 </dialog>
-<script type="module" src="app.js"></script>
+<script src="data.js"></script>
+<script src="firebase-config.js"></script>
+<script src="viewer.js"></script>
+<script src="app.js"></script>
+<script>
+  // English only: if app.js started in Arabic, switch it with the hidden button
+  const langBtn = document.getElementById("lang");
+  if (document.documentElement.lang === "ar" || /^\s*(english|en)\s*$/i.test(langBtn.textContent)) langBtn.click();
+</script>
+<script>
+  // Videos per course (same name as the dialog title), e.g. OOP: [{ title: "Lecture 1", url: "https://..." }]
+  const playlists = {
+    "OOP": []
+  };
+  const files = document.getElementById("files");
+  new MutationObserver(() => {
+    const sections = [...files.querySelectorAll("details")];
+    if (!sections.length || files.querySelector("[data-playlist]")) return;
+    const after = sections.find(d => d.querySelector("summary").textContent.trim().startsWith("Final")) || sections.at(-1);
+    const videos = playlists[document.getElementById("boxTitle").textContent.trim()] || [];
+    const box = after.cloneNode(false);
+    box.removeAttribute("id");
+    box.open = false;
+    box.dataset.playlist = "";
+    const summary = after.querySelector("summary").cloneNode(false);
+    summary.textContent = `Playlist (${videos.length})`;
+    box.append(summary);
+    for (const v of videos) {
+      const p = document.createElement("p");
+      p.append(Object.assign(document.createElement("a"), { textContent: v.title, href: v.url, target: "_blank", rel: "noopener" }));
+      box.append(p);
+    }
+    after.after(box);
+  }).observe(files, { childList: true, subtree: true });
+</script>
 </body>
 </html>
