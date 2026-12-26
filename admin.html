@@ -1,60 +1,63 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>لوحة الأدمن · Admin</title>
+<title>Admin</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <h2>لوحة الأدمن · Admin</h2>
+  <h2>Admin</h2>
   <p id="msg" role="status"></p>
 
   <form class="panel stack" id="login" hidden>
     <input id="email" type="email" placeholder="Email" required autocomplete="username">
     <input id="password" type="password" placeholder="Password" required autocomplete="current-password">
-    <button class="btn main">دخول · Sign in</button>
+    <button class="btn main">Sign in</button>
   </form>
 
   <div id="app" hidden>
     <div class="row">
-      <button class="btn" id="seed" hidden>ضيف المواد الأساسية · Add default courses</button>
-      <a class="btn" href="index.html">الموقع · Site</a>
-      <button class="btn" id="logout">خروج · Sign out</button>
+      <button class="btn" id="seed" hidden>Add default courses</button>
+      <a class="btn" href="index.html">Site</a>
+      <button class="btn" id="logout">Sign out</button>
     </div>
 
     <section class="panel">
-      <h3>المواد · Courses</h3>
+      <h3>Courses</h3>
       <div id="list"></div>
     </section>
 
     <form class="panel stack" id="subjectForm">
-      <h3 id="formTitle">مادة جديدة · New course</h3>
-      <input id="nameAr" placeholder="اسم المادة بالعربي" required>
+      <h3 id="formTitle">New course</h3>
       <input id="nameEn" placeholder="Course name in English" required dir="ltr">
+      <input id="image" type="url" placeholder="Cover image URL, https" dir="ltr">
       <div class="row">
-        <input id="sym" placeholder="رمز · Symbol" maxlength="4">
-        <label>اللون · Color <input id="color" type="color" value="#2f6fb0"></label>
-        <input id="order" type="number" placeholder="الترتيب · Order">
+        <input id="sym" placeholder="Symbol" maxlength="4">
+        <label>Color <input id="color" type="color" value="#2f6fb0"></label>
+        <input id="order" type="number" placeholder="Order">
       </div>
-      <div class="row"><button class="btn main">حفظ · Save</button><button class="btn" type="button" id="reset">جديد · New</button></div>
+      <div class="row"><button class="btn main">Save</button><button class="btn" type="button" id="reset">New</button></div>
     </form>
 
     <section class="panel" id="filesPanel" hidden>
       <h3 id="filesTitle"></h3>
       <div id="fileList"></div>
       <form class="row" id="fileForm" style="margin-top:12px">
-        <select id="type"><option value="exams">امتحانات · Exams</option><option value="summary">ملخصات · Summaries</option><option value="slides">سلايدات · Slides</option></select>
-        <input id="fileTitle" placeholder="عنوان الملف · Title" required>
-        <input id="url" type="url" placeholder="https://drive.google.com/..." required dir="ltr">
-        <button class="btn main">ضيف · Add</button>
+        <select id="type"><option value="slides">Slides</option><option value="mid">Midterm</option><option value="final">Final</option><option value="playlist">Playlist</option><option value="quiz">Quiz</option><option value="summary">Summaries</option></select>
+        <input id="fileTitle" placeholder="Title" required>
+        <input id="url" placeholder="https://drive.google.com/... or books/file.pdf" required dir="ltr">
+        <button class="btn main">Add</button>
       </form>
     </section>
   </div>
 </main>
-<script type="module" src="admin.js"></script>
+<script src="data.js"></script>
+<script src="firebase-config.js"></script>
+<script src="viewer.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>

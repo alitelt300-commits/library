@@ -1,30 +1,29 @@
-import { defaultSubjects } from "./data.js";
-import { firebaseConfig, isConfigured } from "./firebase-config.js";
+(async () => {
 
-const T = {
-  ar: {title:"مكتبة الدفعة", sub:"امتحانات سابقة وملخصات وسلايدات لكل مادة", search:"دوّر على مادة...", none:"مفيش مادة بالاسم ده.", empty:"لسه مفيش ملفات للمادة دي.", close:"إغلاق", other:"English", exams:"امتحانات سابقة", summary:"ملخصات", slides:"سلايدات"},
-  en: {title:"Batch Library", sub:"Past exams, summaries and slides for every course", search:"Search courses...", none:"No course matches that name.", empty:"No files for this course yet.", close:"Close", other:"العربية", exams:"Past exams", summary:"Summaries", slides:"Slides"}
-};
-let lang = "ar";
-try { lang = localStorage.getItem("lang") === "en" ? "en" : "ar"; } catch {}
+const T = {title:"Library", sub:"Past exams, summaries and slides for every course", search:"Search courses...", none:"No course matches that name.", empty:"No files here yet.", close:"Close", slides:"Slides", mid:"Midterm", final:"Final", playlist:"Playlist", quiz:"Quiz", summary:"Summaries", exams:"Other exams", contents:"Contents", original:"Open original ↗", loading:"Loading...", failed:"Could not show this file here. Use Open original."};
 let subjects = defaultSubjects;
+const covers = Object.fromEntries(defaultSubjects.map(s => [s.id, `covers/${s.id}.svg`]));
+const coverOf = s => /^https:\/\//i.test(s.image || "") ? s.image : covers[s.id];
 const $ = id => document.getElementById(id);
 const make = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
-const nameOf = s => (lang === "ar" ? s.nameAr : s.nameEn) || s.nameEn || s.nameAr || "";
+const nameOf = s => s.nameEn || s.nameAr || "";
 
 function render() {
-  const t = T[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = t.title;
+  const t = T;
   $("title").textContent = t.title; $("sub").textContent = t.sub;
   $("q").placeholder = t.search; $("q").setAttribute("aria-label", t.search);
-  $("none").textContent = t.none; $("close").textContent = t.close; $("lang").textContent = t.other;
+  $("none").textContent = t.none; $("close").textContent = t.close;
   const q = $("q").value.trim().toLowerCase();
   const list = subjects.filter(s => `${s.nameAr} ${s.nameEn}`.toLowerCase().includes(q));
   $("shelf").replaceChildren(...list.map(s => {
     const b = make("button", "book", ""); b.style.setProperty("--c", s.color);
-    b.append(make("span", "sym", s.sym), make("span", "name", nameOf(s)));
+    const src = coverOf(s);
+    if (src) {
+      const img = make("img", "art", ""); img.alt = ""; img.src = src;
+      img.onerror = () => img.replaceWith(make("span", "sym", s.sym));
+      b.append(img);
+    } else b.append(make("span", "sym", s.sym));
+    b.append(make("span", "name", nameOf(s)));
     b.onclick = () => openSubject(s);
     return b;
   }));
@@ -32,28 +31,28 @@ function render() {
 }
 
 function openSubject(s) {
-  const t = T[lang], out = [];
+  const t = T, out = [];
   $("box").style.setProperty("--c", s.color);
   $("boxTitle").textContent = nameOf(s);
-  for (const type of ["exams", "summary", "slides"]) {
-    const files = (s.files || []).filter(f => f.type === type && /^https:\/\//i.test(f.url));
-    if (!files.length) continue;
-    out.push(make("h3", "", t[type]));
+  // كل قسم لوحده، وبيبان حتى لو فاضي
+  for (const type of ["slides", "mid", "final", "playlist", "quiz", "summary", "exams"]) {
+    const files = (s.files || []).filter(f => f.type === type && isSafeUrl(f.url));
+    if (type === "exams" && !files.length) continue;
+    const folder = make("details", "folder", "");
+    folder.append(make("summary", "", `${t[type]} (${files.length})`));
     for (const f of files) {
-      const a = make("a", "file", f.title); a.href = f.url; a.target = "_blank"; a.rel = "noopener";
-      out.push(a);
+      const a = make("button", "file", f.title);
+      a.onclick = () => openFile(f, t);
+      folder.append(a);
     }
+    if (!files.length) folder.append(make("p", "", t.empty));
+    out.push(folder);
   }
-  $("files").replaceChildren(...(out.length ? out : [make("p", "", t.empty)]));
+  $("files").replaceChildren(...out);
   $("box").showModal();
 }
 
 $("q").addEventListener("input", render);
-$("lang").addEventListener("click", () => {
-  lang = lang === "ar" ? "en" : "ar";
-  try { localStorage.setItem("lang", lang); } catch {}
-  render();
-});
 render();
 
 if (isConfigured) {
@@ -68,3 +67,4 @@ if (isConfigured) {
     }
   } catch (e) { console.error(e); }
 }
+})();
