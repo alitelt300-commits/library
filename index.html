@@ -27,6 +27,14 @@
   </div>
   <div class="split"><nav id="vSide"></nav><div id="vBody" dir="ltr"></div></div>
 </dialog>
-<script type="module" src="app.js"></script>
+<script src="data.js"></script>
+<script src="firebase-config.js"></script>
+<script src="viewer.js"></script>
+<script src="app.js"></script>
+<script>
+  // English only: if app.js started in Arabic, switch it with the hidden button
+  const langBtn = document.getElementById("lang");
+  if (document.documentElement.lang === "ar" || /^\s*(english|en)\s*$/i.test(langBtn.textContent)) langBtn.click();
+</script>
 </body>
 </html>
